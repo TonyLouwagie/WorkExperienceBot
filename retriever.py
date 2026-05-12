@@ -2,6 +2,7 @@ from langchain_voyageai import VoyageAIEmbeddings
 from langchain_chroma import Chroma
 import os
 
+
 def get_retriever():
     vectorstore = Chroma(
         persist_directory="./chroma_db",
