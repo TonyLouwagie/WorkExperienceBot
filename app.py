@@ -10,6 +10,7 @@ load_dotenv()
 client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 retriever = get_retriever()
 
+
 def build_system_prompt(context_docs):
     context = "\n\n".join(doc.page_content for doc in context_docs)
     system_prompt = f"""
@@ -22,6 +23,7 @@ def build_system_prompt(context_docs):
     """
 
     return system_prompt
+
 
 def chat(message, history):
     if len(history) >= MAX_MESSAGES:
@@ -46,6 +48,7 @@ def chat(message, history):
         for text in stream.text_stream:
             response += text
             yield response
+
 
 gr.ChatInterface(
     fn=chat,

@@ -8,9 +8,11 @@ import os
 
 load_dotenv()
 
+
 def load_resume():
     loader = PyPDFLoader("docs/resume.pdf")
     return loader.load()
+
 
 def load_linkedin():
     files = [
@@ -26,6 +28,7 @@ def load_linkedin():
             loader = CSVLoader(file_path=path, metadata_columns=[], source_column=None)
             docs.extend(loader.load())
     return docs
+
 
 def ingest():
     print("Loading resume...")
@@ -50,6 +53,7 @@ def ingest():
         persist_directory="./chroma_db",
     )
     print("Vector store ready!")
+
 
 if __name__ == "__main__":
     ingest()
